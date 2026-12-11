@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yashchothani.github.io/sitemap.xml
+Sitemap: https://zen-mahjong.emberbytestudios.workers.dev/sitemap.xml
