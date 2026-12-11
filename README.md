@@ -1,2 +1,2 @@
 # yashchothani.github.io
-Developer website and App-Ads verification for Yash Chothani
+Developer website and App-Ads verification for EmberByte Studios
