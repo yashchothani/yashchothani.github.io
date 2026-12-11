@@ -1,0 +1,14 @@
+{
+  "name": "zen-mahjong-solitaire",
+  "private": true,
+  "type": "module",
+  "description": "Official Zen Mahjong Solitaire website by EmberByte Studios",
+  "scripts": {
+    "dev": "cf dev .",
+    "deploy": "cf deploy .",
+    "preview": "cf previews deploy ."
+  },
+  "devDependencies": {
+    "cf": "^1.1.0"
+  }
+}

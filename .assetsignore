@@ -1,0 +1,14 @@
+# Exclude repo, build, and tooling files from Workers Static Assets
+**/node_modules
+**/.git
+**/.DS_Store
+.cf
+.cloudflare
+.wrangler
+.gitignore
+.assetsignore
+.nojekyll
+cloudflare.config.ts
+package.json
+package-lock.json
+README.md
