@@ -9,6 +9,8 @@
 .assetsignore
 .nojekyll
 cloudflare.config.ts
+vite.config.ts
+dist
 package.json
 package-lock.json
 README.md

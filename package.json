@@ -4,11 +4,14 @@
   "type": "module",
   "description": "Official Zen Mahjong Solitaire website by EmberByte Studios",
   "scripts": {
-    "dev": "cf dev .",
-    "deploy": "cf deploy .",
-    "preview": "cf previews deploy ."
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "preview": "cf previews deploy"
   },
   "devDependencies": {
-    "cf": "^1.1.0"
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "cf": "^1.1.0",
+    "vite": "^8.4.2"
   }
 }
