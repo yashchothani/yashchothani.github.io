@@ -209,7 +209,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 .hero-title {
   margin: 0 0 18px;
-  font-size: clamp(2.25rem, 4.1vw, 3.45rem);
+  font-size: clamp(2.1rem, 3.3vw, 3.05rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.025em;
