@@ -41,33 +41,49 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-bar">
-      <a class="brand" href="/">
-        <img src="/images/zen-mahjong-icon-192.png" alt="Zen Mahjong Solitaire app icon" width="36" height="36">
-        <span>Zen Mahjong Solitaire</span>
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/how-to-play-mahjong-solitaire.html">How to Play</a>
-        <a href="/mahjong-tile-guide.html" aria-current="page">Tile Guide</a>
-        <a href="/large-tile-mahjong-android.html">Large Tiles &amp; Offline</a>
-        <a href="https://play.google.com/store/apps/details?id=com.zenmahjong.game" rel="noopener">Google Play</a>
-      </nav>
+  <div class="dark-stage">
+    <div class="edge-lines" aria-hidden="true">
+      <span class="l1"></span><span class="l2"></span><span class="r1"></span><span class="r2"></span>
     </div>
-  </header>
+    <header class="site-header">
+      <div class="container nav-bar">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">Z</span>
+          <span>Zen Mahjong</span>
+        </a>
+        <nav class="nav-cols" aria-label="Main navigation">
+          <a class="nav-item" href="/how-to-play-mahjong-solitaire.html">
+            <span class="nav-item-title">Guides</span>
+            <span class="nav-item-sub">Rules &amp; 7 winning tips</span>
+          </a>
+          <a class="nav-item" href="/mahjong-tile-guide.html" aria-current="page">
+            <span class="nav-item-title">Tile Chart</span>
+            <span class="nav-item-sub">All 144 traditional tiles</span>
+          </a>
+          <a class="nav-item" href="/large-tile-mahjong-android.html">
+            <span class="nav-item-title">Features</span>
+            <span class="nav-item-sub">Large tiles &amp; offline play</span>
+          </a>
+        </nav>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.zenmahjong.game" rel="noopener">Google Play</a>
+      </div>
+    </header>
+
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span><strong>Mahjong Tile Meanings &amp; Chart</strong>
+        </nav>
+        <h1>Mahjong Tile Meanings &amp; Complete 144-Tile Symbol Chart</h1>
+        <p class="subpage-lead">Visual reference for all three numbered suits, Wind and Dragon honors, and wildcard Flower and Season tiles.</p>
+      </div>
+    </section>
+  </div>
 
   <main class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span>/</span><strong>Mahjong Tile Meanings &amp; Chart</strong>
-    </nav>
-
     <article class="article-wrap">
-      <h1>Mahjong Tile Meanings &amp; Complete 144-Tile Symbol Chart</h1>
-      <p class="article-meta">Visual reference for all Suits, Winds, Dragons, Flowers &amp; Seasons</p>
-
       <p>
-        A traditional <strong>144-tile Mahjong set</strong> is divided into three numbered suits (Characters, Bamboo, Dots), two honor groups (Winds and Dragons), and two bonus wildcard groups (Flowers and Seasons). Once you recognize these symbols at a glance, solving boards becomes fast and deeply relaxing.
+        A classic <strong>144-tile Mahjong set</strong> is organized into three numbered suits (Characters, Bamboo, Dots), two honor groups (Winds and Dragons), and two bonus wildcard groups (Flowers and Seasons). Once you recognize these symbols at a glance, clearing boards becomes effortless.
       </p>
 
       <table class="info-table">
@@ -86,7 +102,7 @@
       </table>
 
       <h2>1. Characters Suit (萬 / Wàn)</h2>
-      <p>Displays Chinese numerals 1 through 9 above the red character <strong>萬</strong> (meaning &ldquo;ten thousand&rdquo;). In Zen Mahjong Solitaire, each tile also carries a clear corner badge (<code>1C</code>&ndash;<code>9C</code>) for instant recognition.</p>
+      <p>Displays Chinese numerals 1 through 9 above the red character <strong>萬</strong> (&ldquo;ten thousand&rdquo;). In Zen Mahjong Solitaire, each tile also carries a crisp corner badge (<code>1C</code>&ndash;<code>9C</code>).</p>
       <div class="tile-row">
         <div class="mahjong-tile"><span class="glyph">一</span><span class="sub c-red">萬</span><span class="lbl">1C</span></div>
         <div class="mahjong-tile"><span class="glyph">二</span><span class="sub c-red">萬</span><span class="lbl">2C</span></div>
@@ -100,7 +116,7 @@
       </div>
 
       <h2>2. Bamboo Suit (竹 / Tiáo)</h2>
-      <p>Numbered 1 through 9 (<code>1B</code>&ndash;<code>9B</code>). <strong>Fun fact:</strong> Traditional 1 of Bamboo is uniquely depicted as the <strong>Sacred Sparrow (鳥)</strong> rather than a single bamboo stalk!</p>
+      <p>Numbered 1 through 9 (<code>1B</code>&ndash;<code>9B</code>). Traditional 1 of Bamboo is uniquely depicted as the <strong>Sacred Sparrow (鳥)</strong> rather than a single bamboo stalk.</p>
       <div class="tile-row">
         <div class="mahjong-tile"><span class="glyph c-green">鳥</span><span class="sub c-green">1B</span><span class="lbl">Sparrow</span></div>
         <div class="mahjong-tile"><span class="glyph c-green">2</span><span class="sub c-green">竹</span><span class="lbl">2B</span></div>
@@ -114,7 +130,7 @@
       </div>
 
       <h2>3. Dots / Circles Suit (筒 / Tǒng)</h2>
-      <p>Representing ancient round copper coins, numbered 1 through 9 (<code>1D</code>&ndash;<code>9D</code>).</p>
+      <p>Representing ancient circular copper coins, numbered 1 through 9 (<code>1D</code>&ndash;<code>9D</code>).</p>
       <div class="tile-row">
         <div class="mahjong-tile"><span class="glyph c-blue">①</span><span class="sub c-red">●</span><span class="lbl">1D</span></div>
         <div class="mahjong-tile"><span class="glyph c-blue">②</span><span class="sub c-red">●</span><span class="lbl">2D</span></div>
@@ -128,7 +144,7 @@
       </div>
 
       <h2>4. Wind &amp; Dragon Honor Tiles</h2>
-      <p>The four cardinal <strong>Winds</strong> (East, South, West, North) and three <strong>Dragons</strong> (Red = Center, Green = Prosperity, White = Purity) must always match their exact twin.</p>
+      <p>The four cardinal <strong>Winds</strong> (East, South, West, North) and three <strong>Dragons</strong> (Red = Center, Green = Prosperity, White = Purity) always match their exact twin.</p>
       <div class="tile-row">
         <div class="mahjong-tile"><span class="glyph">東</span><span class="lbl">East Wind</span></div>
         <div class="mahjong-tile"><span class="glyph">南</span><span class="lbl">South Wind</span></div>
@@ -140,7 +156,7 @@
       </div>
 
       <h2>5. Flowers &amp; Seasons (Wildcard Tiles)</h2>
-      <p>Every Flower tile pairs freely with any other Flower tile, and every Season tile pairs freely with any other Season tile — read more in our <a href="/how-to-play-mahjong-solitaire.html">Mahjong Solitaire Rules &amp; Strategy Guide</a>.</p>
+      <p>Every Flower tile matches any other Flower tile, and every Season tile matches any other Season tile — see our <a href="/how-to-play-mahjong-solitaire.html">Mahjong Solitaire Rules &amp; Strategy Guide</a> for examples.</p>
       <div class="tile-row">
         <div class="mahjong-tile"><span class="glyph c-plum">梅</span><span class="lbl">Plum (FL)</span></div>
         <div class="mahjong-tile"><span class="glyph c-plum">蘭</span><span class="lbl">Orchid (FL)</span></div>
@@ -152,26 +168,23 @@
         <div class="mahjong-tile"><span class="glyph c-gold">冬</span><span class="lbl">Winter (SN)</span></div>
       </div>
 
-      <div class="callout">
-        <h3>Built-In Interactive Tile Guide Inside the Game</h3>
-        <p>
-          Zen Mahjong Solitaire includes crisp corner badges (<code>1B</code>, <code>9C</code>, <code>E</code>, <code>FL</code>, <code>SN</code>) and an in-game Tile Guide in 7 languages so you never have to guess a symbol.
-        </p>
-        <p style="margin-top: 16px;">
-          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.zenmahjong.game" rel="noopener">
-            &#9654; Play Zen Mahjong Free on Google Play
-          </a>
-        </p>
+      <div class="callout-dark">
+        <h3>Built-In Interactive Tile Guide Inside the App</h3>
+        <p>Zen Mahjong Solitaire includes crisp corner badges (<code>1B</code>, <code>9C</code>, <code>E</code>, <code>FL</code>, <code>SN</code>) and an in-game Tile Guide in 7 languages so every tile is unmistakable.</p>
+        <a class="btn-accent" href="https://play.google.com/store/apps/details?id=com.zenmahjong.game" rel="noopener">
+          <span>Play Free on Google Play</span>
+          <span aria-hidden="true">&#8594;</span>
+        </a>
       </div>
     </article>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div><strong>Zen Mahjong Solitaire</strong> &copy; 2026 Yash Chothani.</div>
+      <div><span class="footer-brand">Zen Mahjong Solitaire</span> &nbsp;&bull;&nbsp; &copy; 2026 Yash Chothani</div>
       <div class="footer-links">
         <a href="/">Home</a>
-        <a href="/how-to-play-mahjong-solitaire.html">How to Play</a>
+        <a href="/how-to-play-mahjong-solitaire.html">Rules &amp; Strategy</a>
         <a href="/large-tile-mahjong-android.html">Large Tiles Mode</a>
         <a href="https://yashchothani.github.io/mahjjog/privacy_policy.html">Privacy Policy</a>
       </div>
