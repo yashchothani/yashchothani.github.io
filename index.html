@@ -1,26 +1,291 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yash Chothani - Game Developer</title>
-    <style>
-        body { font-family: -apple-system, sans-serif; background: #0b1510; color: #e8ede9; text-align: center; padding: 60px 20px; }
-        .card { max-width: 600px; margin: 0 auto; background: #12211a; border: 1px solid #223c2f; border-radius: 16px; padding: 40px; }
-        h1 { color: #f4d06f; }
-        a { color: #2e7d56; font-weight: bold; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zen Mahjong Solitaire — Free Offline Mahjong for Android</title>
+  <meta name="description" content="Play Zen Mahjong Solitaire free offline on Android. 80+ guaranteed solvable levels, eye-friendly large tiles, smart auto-zoom, daily calendar, and 6 Zen themes.">
+  <link rel="canonical" href="https://yashchothani.github.io/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Open Graph / Social Previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zen Mahjong Solitaire">
+  <meta property="og:url" content="https://yashchothani.github.io/">
+  <meta property="og:title" content="Zen Mahjong Solitaire — Free Offline Large-Tile Mahjong for Android">
+  <meta property="og:description" content="Relax your mind with 100% solvable Mahjong Solitaire puzzles, eye-friendly large tiles, smart auto-zoom, and full offline play on Android.">
+  <meta property="og:image" content="https://yashchothani.github.io/images/zen-mahjong-solitaire-banner.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zen Mahjong Solitaire — Free Offline Mahjong for Android">
+  <meta name="twitter:description" content="80+ guaranteed solvable Mahjong boards, eye-friendly large tiles, smart auto-zoom, and relaxing offline play.">
+  <meta name="twitter:image" content="https://yashchothani.github.io/images/zen-mahjong-solitaire-banner.jpg">
+
+  <!-- Structured Data (Google Search Central JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Zen Mahjong Solitaire",
+        "url": "https://yashchothani.github.io/"
+      },
+      {
+        "@type": ["MobileApplication", "VideoGame"],
+        "name": "Zen Mahjong Solitaire",
+        "alternateName": "Zen Mahjong",
+        "operatingSystem": "ANDROID",
+        "applicationCategory": "GameApplication",
+        "genre": ["Puzzle", "Board Game", "Mahjong Solitaire"],
+        "gamePlatform": "Android",
+        "playMode": "SinglePlayer",
+        "softwareVersion": "1.1.2",
+        "inLanguage": ["en", "zh-CN", "ja", "es", "fr", "de", "hi"],
+        "description": "A tranquil, offline-playable Mahjong Solitaire puzzle game for Android featuring 80 handcrafted 100% solvable levels, Endless Zen Mode, Eye-Friendly Large Tiles, Smart Auto-Zoom, 6 unlockable Zen themes, and a Monthly Daily Challenge calendar.",
+        "url": "https://yashchothani.github.io/",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.zenmahjong.game",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.zenmahjong.game",
+        "image": "https://yashchothani.github.io/images/zen-mahjong-solitaire-banner.jpg",
+        "screenshot": [
+          "https://yashchothani.github.io/images/zen-mahjong-solitaire-gameplay-board.jpg",
+          "https://yashchothani.github.io/images/zen-mahjong-solitaire-main-menu.jpg",
+          "https://yashchothani.github.io/images/zen-mahjong-solitaire-80-levels.jpg"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Yash Chothani",
+          "url": "https://yashchothani.github.io/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I play Zen Mahjong Solitaire completely offline without Wi-Fi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All 80 handcrafted levels, Endless Zen Mode (Levels 81+), themes, and original music are stored directly on your device so you can play on flights, trains, or anywhere without Wi-Fi or mobile data."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are every board and layout in Zen Mahjong Solitaire actually solvable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every level uses a reverse-peeling generator and solver verification pass so that every single puzzle is mathematically guaranteed to have a winning path from start to finish."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Zen Mahjong Solitaire have large tiles for seniors and easy reading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can turn on Eye-Friendly Large Tiles Mode in Settings for larger high-contrast symbols and bold corner badges, paired with Smart Auto-Zoom that zooms in closer as outer tiles are cleared."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a timer-free Zen Mode?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Enable Zen Mode (Hide Timer) in Settings to hide the clock completely and play at your own calm pace with zero time pressure."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-    <div class="card">
-        <h1>Zen Mahjong Solitaire</h1>
-        <p>A tranquil, premium Mahjong Solitaire puzzle experience on Android.</p>
-        <p style="margin-top: 20px;">
-            <a href="https://yashchothani.github.io/mahjjog/privacy_policy.html">Privacy Policy</a> &bull;
-            <a href="https://yashchothani.github.io/mahjjog/terms_of_service.html">Terms of Service</a> &bull;
-            <a href="/app-ads.txt">app-ads.txt</a>
-        </p>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="/">
+        <img src="/images/zen-mahjong-icon-192.png" alt="Zen Mahjong Solitaire app icon" width="36" height="36">
+        <span>Zen Mahjong Solitaire</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/" aria-current="page">Home</a>
+        <a href="/how-to-play-mahjong-solitaire.html">How to Play</a>
+        <a href="/mahjong-tile-guide.html">Tile Guide</a>
+        <a href="/large-tile-mahjong-android.html">Large Tiles &amp; Offline</a>
+        <a href="https://play.google.com/store/apps/details?id=com.zenmahjong.game" rel="noopener">Google Play</a>
+      </nav>
     </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Free on Android &bull; 100% Offline &bull; Version 1.1.2</span>
+        <h1>Tranquil Mahjong Solitaire with Large Tiles &amp; 100% Solvable Boards</h1>
+        <p class="hero-lead">
+          Unwind with classic tile matching designed for calm focus and eye comfort. No rigged dead ends, optional timer-free Zen Mode, Smart Auto-Zoom, and 80+ handcrafted gardens plus Endless Mode.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.zenmahjong.game" rel="noopener">
+            &#9654; Download Free on Google Play
+          </a>
+          <a class="btn-secondary" href="/how-to-play-mahjong-solitaire.html">
+            Read Mahjong Rules &amp; Tips
+          </a>
+        </div>
+        <figure class="hero-banner">
+          <img
+            src="/images/zen-mahjong-solitaire-banner.jpg"
+            alt="Zen Mahjong Solitaire Android game banner showing traditional ivory Mahjong tiles on a serene jade garden background"
+            width="1024"
+            height="500"
+            fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="features-heading">
+      <div class="container">
+        <h2 id="features-heading">Why Players Choose Zen Mahjong Solitaire</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Eye-Friendly Large Tiles &amp; Smart Auto-Zoom</h3>
+            <p>Toggle Large Tiles Mode for crisp, high-contrast symbols and bold corner badges. As you clear outer tiles, Smart Auto-Zoom gently enlarges the remaining board for effortless tapping.</p>
+          </article>
+          <article class="card">
+            <h3>100% Mathematically Solvable Boards</h3>
+            <p>Every puzzle across Novice, Adept, Master, Grandmaster, and Endless Mode (Levels 81+) is generated with a verified solution path — zero unfair dead ends.</p>
+          </article>
+          <article class="card">
+            <h3>True Zen Mode &amp; Full Offline Play</h3>
+            <p>Hide the timer completely in Settings for pure relaxation. Play anywhere on flights, trains, or at home with zero Wi-Fi required.</p>
+          </article>
+          <article class="card">
+            <h3>6 Unlockable Zen Garden Themes</h3>
+            <p>Customize both your atmosphere and tile bevels with Jade Garden, Sakura Blossom, Bamboo Rain, Sunset Temple, Golden Koi Pond, and Midnight Sanctuary.</p>
+          </article>
+          <article class="card">
+            <h3>Musical Zen Flow &amp; Auto-Finish</h3>
+            <p>Chain quick matches for ascending pentatonic chime combos and soft petal bursts, then tap Auto-Finish once the endgame opens up to watch the board cascade clear.</p>
+          </article>
+          <article class="card">
+            <h3>Monthly Trophy Calendar &amp; 7 Languages</h3>
+            <p>Play a unique seeded Daily Puzzle every day to earn Bronze, Silver, and Gold Zen Crowns. Fully localized in English, Chinese, Japanese, Spanish, French, German, and Hindi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="screenshots-heading">
+      <div class="container">
+        <h2 id="screenshots-heading">Inside Zen Mahjong Solitaire</h2>
+        <div class="grid-2">
+          <figure class="screenshot-card">
+            <img
+              src="/images/zen-mahjong-solitaire-gameplay-board.jpg"
+              alt="Zen Mahjong Solitaire gameplay board showing layered 3D Mahjong tiles with clear free-tile contrast and bottom Undo, Hint, and Restart controls"
+              width="960"
+              height="540"
+              loading="lazy">
+            <figcaption>Crisp 3D-beveled tiles with dimmed blocked pieces, smart hints, and unlimited undo.</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img
+              src="/images/zen-mahjong-solitaire-80-levels.jpg"
+              alt="Zen Mahjong Solitaire level selection screen displaying 80 handcrafted levels across Novice, Adept, Master, and High IQ tiers"
+              width="960"
+              height="540"
+              loading="lazy">
+            <figcaption>80 handcrafted layouts across 4 mastery tiers, plus Endless Zen Mode past Level 80.</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img
+              src="/images/zen-mahjong-solitaire-main-menu.jpg"
+              alt="Zen Mahjong Solitaire main menu with player profile badge, Zen themes selector, daily streak tracker, and Play button"
+              width="960"
+              height="540"
+              loading="lazy">
+            <figcaption>Calm, clutter-free menu with customizable avatars, themes, and daily calendar rewards.</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img
+              src="/images/zen-mahjong-solitaire-victory-rewards.jpg"
+              alt="Zen Mahjong Solitaire victory screen showing three golden stars, player percentile ranking, and milestone chest progress"
+              width="960"
+              height="540"
+              loading="lazy">
+            <figcaption>Rewarding milestone chests, percentile cards, and one-tap result sharing.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="guides-heading">
+      <div class="container">
+        <h2 id="guides-heading">Free Mahjong Solitaire Guides &amp; Resources</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3><a href="/how-to-play-mahjong-solitaire.html">How to Play Mahjong Solitaire</a></h3>
+            <p>Learn the exact free-tile rules, wildcard Flower &amp; Season matches, and 7 practical strategies to clear complex 144-tile boards without getting stuck.</p>
+          </article>
+          <article class="card">
+            <h3><a href="/mahjong-tile-guide.html">Complete Mahjong Tile Meanings Chart</a></h3>
+            <p>Visual guide to every suit and honor tile — Characters (Wan), Bamboo (including the 1-Bamboo Sparrow), Dots, Winds, Dragons, Flowers, and Seasons.</p>
+          </article>
+          <article class="card">
+            <h3><a href="/large-tile-mahjong-android.html">Eye-Friendly Large-Tile Mahjong for Android</a></h3>
+            <p>Designed for comfortable reading on phones and tablets: how Large Tiles Mode, Smart Auto-Zoom, and timer-free Zen Mode reduce eye strain.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <details open>
+          <summary>Can I play Zen Mahjong Solitaire completely offline without Wi-Fi?</summary>
+          <p>Yes. All 80 handcrafted levels, Endless Zen Mode (Levels 81+), original soundtracks, and gameplay tools work 100% offline with no Wi-Fi or mobile data required.</p>
+        </details>
+        <details>
+          <summary>Are all layouts guaranteed to be solvable?</summary>
+          <p>Yes. Every puzzle is built in reverse from valid free-tile removals and checked with a solver pass so every board has a proven winning path.</p>
+        </details>
+        <details>
+          <summary>How do I make the Mahjong tiles bigger and easier to read?</summary>
+          <p>Open <strong>Settings</strong> inside the game and enable <strong>Large Tiles (Eye-Friendly)</strong> and <strong>Smart Auto-Zoom</strong>. You can also turn on <strong>Dim blocked tiles</strong> so playable tiles stand out immediately.</p>
+        </details>
+        <details>
+          <summary>Can I play without a countdown timer or ads?</summary>
+          <p>Yes. Toggle <strong>Zen Mode (Hide Timer)</strong> in Settings for completely untimed play, and use the optional one-time <strong>Remove Ads</strong> upgrade in Settings if you want zero banner or interstitial ads forever.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Zen Mahjong Solitaire</strong> &copy; 2026 Yash Chothani. Available free on Android.
+      </div>
+      <div class="footer-links">
+        <a href="https://play.google.com/store/apps/details?id=com.zenmahjong.game" rel="noopener">Google Play</a>
+        <a href="/how-to-play-mahjong-solitaire.html">Rules &amp; Strategy</a>
+        <a href="/mahjong-tile-guide.html">Tile Chart</a>
+        <a href="/large-tile-mahjong-android.html">Large Tiles Mode</a>
+        <a href="https://yashchothani.github.io/mahjjog/privacy_policy.html">Privacy Policy</a>
+        <a href="https://yashchothani.github.io/mahjjog/terms_of_service.html">Terms of Service</a>
+        <a href="/app-ads.txt">app-ads.txt</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
