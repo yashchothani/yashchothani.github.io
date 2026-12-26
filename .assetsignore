@@ -10,6 +10,7 @@
 .nojekyll
 cloudflare.config.ts
 vite.config.ts
+src
 dist
 package.json
 package-lock.json

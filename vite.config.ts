@@ -19,7 +19,7 @@ function copyPublicStaticFiles() {
     name: "copy-zen-mahjong-public-files",
     writeBundle(outputOptions: { dir?: string }) {
       const outDir = outputOptions.dir;
-      if (!outDir) return;
+      if (!outDir || !outDir.endsWith("/assets")) return;
       mkdirSync(outDir, { recursive: true });
       for (const file of EXTRA_PUBLIC_FILES) {
         cpSync(resolve(ROOT_DIR, file), resolve(outDir, file));
@@ -33,16 +33,21 @@ function copyPublicStaticFiles() {
 
 export default defineConfig({
   publicDir: false,
-  build: {
-    rollupOptions: {
-      input: {
-        main: resolve(ROOT_DIR, "index.html"),
-        notFound: resolve(ROOT_DIR, "404.html"),
-        howToPlay: resolve(ROOT_DIR, "how-to-play-mahjong-solitaire.html"),
-        tileGuide: resolve(ROOT_DIR, "mahjong-tile-guide.html"),
-        largeTiles: resolve(ROOT_DIR, "large-tile-mahjong-android.html"),
-        privacyPolicy: resolve(ROOT_DIR, "privacy_policy.html"),
-        termsOfService: resolve(ROOT_DIR, "terms_of_service.html"),
+  environments: {
+    client: {
+      build: {
+        rollupOptions: {
+          input: {
+            main: resolve(ROOT_DIR, "index.html"),
+            notFound: resolve(ROOT_DIR, "404.html"),
+            support: resolve(ROOT_DIR, "support.html"),
+            howToPlay: resolve(ROOT_DIR, "how-to-play-mahjong-solitaire.html"),
+            tileGuide: resolve(ROOT_DIR, "mahjong-tile-guide.html"),
+            largeTiles: resolve(ROOT_DIR, "large-tile-mahjong-android.html"),
+            privacyPolicy: resolve(ROOT_DIR, "privacy_policy.html"),
+            termsOfService: resolve(ROOT_DIR, "terms_of_service.html"),
+          },
+        },
       },
     },
   },

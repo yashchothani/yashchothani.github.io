@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06150f">
+  <title>Support &amp; Feature Requests — Zen Mahjong Solitaire | EmberByte Studios</title>
+  <meta name="description" content="Ask a question, request a new feature, report a bug, or share feedback about Zen Mahjong Solitaire directly with EmberByte Studios.">
+  <link rel="canonical" href="https://zen-mahjong.emberbytestudios.workers.dev/support">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css?v=4">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zen-mahjong.emberbytestudios.workers.dev/support">
+  <meta property="og:title" content="Support &amp; Feature Requests — Zen Mahjong Solitaire">
+  <meta property="og:description" content="Tell EmberByte Studios what feature, level, or fix you need for Zen Mahjong Solitaire.">
+  <meta property="og:image" content="https://zen-mahjong.emberbytestudios.workers.dev/images/zen-mahjong-solitaire-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <div class="dark-stage">
+    <div class="edge-lines" aria-hidden="true">
+      <span class="l1"></span><span class="l2"></span><span class="l3"></span>
+      <span class="r1"></span><span class="r2"></span><span class="r3"></span>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-bar">
+        <a class="brand" href="/">
+          <img class="brand-icon" src="/images/zen-mahjong-icon-192.png" alt="Zen Mahjong Solitaire icon" width="34" height="34">
+          <span>Zen Mahjong</span>
+        </a>
+        <nav class="nav-cols" aria-label="Main navigation">
+          <a class="nav-item" href="/how-to-play-mahjong-solitaire">
+            <span class="nav-item-title">Guides</span>
+            <span class="nav-item-sub">Rules &amp; 7 winning tips</span>
+          </a>
+          <a class="nav-item" href="/mahjong-tile-guide">
+            <span class="nav-item-title">Tile Chart</span>
+            <span class="nav-item-sub">All 144 traditional tiles</span>
+          </a>
+          <a class="nav-item" href="/large-tile-mahjong-android">
+            <span class="nav-item-title">Features</span>
+            <span class="nav-item-sub">200 levels &amp; large tiles</span>
+          </a>
+          <a class="nav-item" href="/support" aria-current="page">
+            <span class="nav-item-title">Support</span>
+            <span class="nav-item-sub">Ask or request a feature</span>
+          </a>
+        </nav>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.zenmahjong.game" rel="noopener">
+          Google Play
+        </a>
+      </div>
+    </header>
+
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span>Support &amp; Feature Requests
+        </nav>
+        <h1>Ask EmberByte Studios</h1>
+        <p class="subpage-lead">
+          Need a new feature, stuck on an Extra Hard level, spotted a bug, or have a question about Remove Ads? Write your query below — we read every single message.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <main class="white-section">
+    <div class="container article-wrap" style="padding-top: 12px;">
+      <div class="query-card">
+        <h2>Write Your Query or Feature Request</h2>
+        <p style="margin-bottom: 20px; color: var(--ink-muted);">
+          Fill in the form below and you'll receive an instant ticket reference number. You can also submit queries directly inside Zen Mahjong Solitaire (v1.2.0+) from <strong>Settings &rarr; Ask / Query</strong>.
+        </p>
+
+        <form id="queryForm" class="query-form" novalidate>
+          <!-- Spam honeypot (hidden from humans) -->
+          <div style="position:absolute;left:-9999px;" aria-hidden="true">
+            <label for="website_url">Leave blank</label>
+            <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-field">
+            <label for="category">Topic</label>
+            <select id="category" name="category" required>
+              <option value="Feature Request">Request a New Feature</option>
+              <option value="Report a Bug">Report a Bug / Display Issue</option>
+              <option value="Level / Difficulty Feedback">Level &amp; Difficulty Feedback (1–200)</option>
+              <option value="Ads / Purchase Help">Remove Ads / Purchase Help</option>
+              <option value="General Question">General Question</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="contact">Your Email or Name <span class="opt">(optional — add your email if you'd like a reply)</span></label>
+            <input type="text" id="contact" name="contact" maxlength="120" placeholder="you@example.com or player nickname">
+          </div>
+
+          <div class="form-field">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <label for="message">What do you need?</label>
+              <small id="charCount" style="color:var(--ink-muted);">0 / 1000</small>
+            </div>
+            <textarea id="message" name="message" rows="5" maxlength="1000" required placeholder="Describe the feature you'd love to see, the level you're playing, or any issue you experienced..."></textarea>
+          </div>
+
+          <div id="formStatus" class="form-status" role="status" aria-live="polite" hidden></div>
+
+          <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+            <button type="submit" id="submitBtn" class="btn-dark" style="cursor:pointer;">
+              <span>Send Query</span>
+              <span aria-hidden="true">&#8594;</span>
+            </button>
+            <a href="mailto:yashchothani10@gmail.com?subject=Zen%20Mahjong%20Query" style="font-size:0.9rem;font-weight:600;color:var(--jade-primary);">
+              Or email yashchothani10@gmail.com directly
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <h2>Quick Self-Service Answers</h2>
+      <details>
+        <summary>How do I make tiles bigger on my mobile phone?</summary>
+        <p>Zen Mahjong v1.2.0 automatically scales for mobile phones and tablets in both Portrait and Landscape! You can also toggle <strong>Large Tiles (Eye-Friendly)</strong> and <strong>Smart Auto-Zoom</strong> in Settings, or pinch with two fingers on dense 144-tile boards to zoom in closer.</p>
+      </details>
+      <details>
+        <summary>How do I earn Pure Gold Seals and Zen Petals?</summary>
+        <p>Play daily, claim your 7-day streak, clear Daily Challenges, and beat Extra Hard levels (Levels 81–200) without hints or shuffles to earn Pure Gold Seals and climb the 5 Zen Petals Loyalty Tiers — unlocking exclusive themes and bonus power-ups.</p>
+      </details>
+      <details>
+        <summary>How do I restore my "Remove Ads" purchase on a new device?</summary>
+        <p>Sign in with the same Google Play account, open <strong>Settings</strong> inside Zen Mahjong Solitaire, and tap <strong>↻ Restore</strong>. Your purchase will restore immediately.</p>
+      </details>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><span class="footer-brand">Zen Mahjong Solitaire</span> &nbsp;&bull;&nbsp; &copy; 2026 EmberByte Studios</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/how-to-play-mahjong-solitaire">Rules &amp; Strategy</a>
+        <a href="/mahjong-tile-guide">Tile Chart</a>
+        <a href="/large-tile-mahjong-android">Features</a>
+        <a href="/privacy_policy">Privacy Policy</a>
+        <a href="/terms_of_service">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById("queryForm");
+      const msgEl = document.getElementById("message");
+      const countEl = document.getElementById("charCount");
+      const statusEl = document.getElementById("formStatus");
+      const submitBtn = document.getElementById("submitBtn");
+
+      msgEl.addEventListener("input", function () {
+        countEl.textContent = msgEl.value.length + " / 1000";
+      });
+
+      function showStatus(text, isError) {
+        statusEl.textContent = text;
+        statusEl.className = "form-status " + (isError ? "is-error" : "is-ok");
+        statusEl.hidden = false;
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const message = msgEl.value.trim();
+        if (message.length < 5) {
+          showStatus("Please write at least 5 characters so we know how to help.", true);
+          return;
+        }
+        submitBtn.disabled = true;
+        showStatus("Sending your query to EmberByte Studios...", false);
+
+        try {
+          const res = await fetch("/api/query", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              source: "website",
+              category: document.getElementById("category").value,
+              contact: document.getElementById("contact").value.trim(),
+              message: message,
+              website_url: document.getElementById("website_url").value,
+              app_version: "1.2.0",
+              os: navigator.platform || "web",
+              language: navigator.language || "en"
+            })
+          });
+          const data = await res.json();
+          if (res.ok && data.ok) {
+            form.reset();
+            countEl.textContent = "0 / 1000";
+            showStatus("Received! Ticket #" + (data.ticket_id || "EB-ZEN") + " — Thank you for writing to EmberByte Studios!", false);
+          } else {
+            showStatus(data.error || "Could not submit right now. Please email yashchothani10@gmail.com.", true);
+          }
+        } catch (err) {
+          showStatus("Network error. Please try again or email yashchothani10@gmail.com directly.", true);
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
