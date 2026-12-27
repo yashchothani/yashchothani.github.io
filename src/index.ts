@@ -1,4 +1,8 @@
 const MAX_BODY_BYTES = 8 * 1024;
+const SUPPORT_EMAIL = "emberbytestudios6@gmail.com";
+const SITE_ORIGIN = "https://zen-mahjong.emberbytestudios.workers.dev";
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
+
 const ALLOWED_CATEGORIES = new Set([
   "Feature Request",
   "Report a Bug",
@@ -77,6 +81,73 @@ function sanitizeText(val: unknown, maxLen: number): string {
   return val.trim().slice(0, maxLen);
 }
 
+function looksLikeEmail(str: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str);
+}
+
+async function forwardQueryToEmail(record: {
+  ticket_id: string;
+  received_at: string;
+  source: string;
+  category: string;
+  contact: string;
+  message: string;
+  app_version: string;
+  os: string;
+  layout_profile: string;
+  current_level: number | null;
+  language: string;
+  country: string;
+}): Promise<{ forwarded: boolean; status: number; detail: string }> {
+  const formBody: Record<string, string> = {
+    _subject: `[Zen Mahjong #${record.ticket_id}] ${record.category}`,
+    _template: "table",
+    _captcha: "false",
+    _url: `${SITE_ORIGIN}/support`,
+    Ticket: record.ticket_id,
+    Category: record.category,
+    From: record.contact || "Anonymous Player",
+    Message: record.message,
+    Source: record.source,
+    "App Version": record.app_version || "web",
+    "Device / OS": record.os || "unknown",
+    "Screen Profile": record.layout_profile || "unknown",
+    "Current Level": record.current_level !== null ? String(record.current_level) : "N/A",
+    Language: record.language || "en",
+    Country: record.country,
+    "Received (UTC)": record.received_at,
+  };
+
+  if (looksLikeEmail(record.contact)) {
+    formBody.email = record.contact;
+    formBody._replyto = record.contact;
+  }
+
+  try {
+    const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Origin: SITE_ORIGIN,
+        Referer: `${SITE_ORIGIN}/support`,
+        "User-Agent": "EmberByteStudios-ZenMahjong-SupportWorker/1.3",
+      },
+      body: JSON.stringify(formBody),
+      signal: AbortSignal.timeout(8000),
+    });
+
+    const text = (await res.text()).slice(0, 300);
+    return { forwarded: res.ok, status: res.status, detail: text };
+  } catch (err) {
+    return {
+      forwarded: false,
+      status: 0,
+      detail: err instanceof Error ? err.message : "fetch_error",
+    };
+  }
+}
+
 export default {
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
@@ -90,7 +161,8 @@ export default {
         ok: true,
         service: "zen-mahjong-support",
         studio: "EmberByte Studios",
-        version: "1.2.0",
+        support_email: SUPPORT_EMAIL,
+        version: "1.3.0",
       });
     }
 
@@ -135,30 +207,44 @@ export default {
       }
 
       const ticketId = `EB-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
+      const receivedAt = new Date().toISOString();
+      const country = String(request.cf?.country ?? "unknown");
 
-      // Structured JSON log captured directly by Cloudflare Workers Logs (observability enabled)
+      const record = {
+        ticket_id: ticketId,
+        received_at: receivedAt,
+        source,
+        category,
+        contact: contact || "anonymous",
+        message,
+        app_version: appVersion,
+        os: osName,
+        layout_profile: layoutProfile,
+        current_level: currentLevel,
+        language,
+        country,
+      };
+
+      // Forward straight to emberbytestudios6@gmail.com inbox via FormSubmit AJAX
+      const emailResult = await forwardQueryToEmail(record);
+
+      // Always keep structured JSON backup in Cloudflare Workers Logs (observability enabled)
       console.log(
         JSON.stringify({
           event: "customer_query",
-          ticket_id: ticketId,
-          received_at: new Date().toISOString(),
-          source,
-          category,
-          contact: contact || "anonymous",
-          message,
-          app_version: appVersion,
-          os: osName,
-          layout_profile: layoutProfile,
-          current_level: currentLevel,
-          language,
-          country: request.cf?.country ?? "unknown",
+          ...record,
+          support_email: SUPPORT_EMAIL,
+          email_forwarded: emailResult.forwarded,
+          email_status: emailResult.status,
+          email_detail: emailResult.detail,
         }),
       );
 
       return jsonResponse({
         ok: true,
         ticket_id: ticketId,
-        message: "Thank you! Your query has been received by EmberByte Studios.",
+        email_forwarded: emailResult.forwarded,
+        message: `Thank you! Your query (#${ticketId}) has been sent to EmberByte Studios.`,
       });
     }
 
