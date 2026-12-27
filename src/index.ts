@@ -134,7 +134,7 @@ async function forwardQueryToEmail(record: {
         "User-Agent": "EmberByteStudios-ZenMahjong-SupportWorker/1.3",
       },
       body: JSON.stringify(formBody),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(28000),
     });
 
     const text = (await res.text()).slice(0, 300);
@@ -149,7 +149,7 @@ async function forwardQueryToEmail(record: {
 }
 
 export default {
-  async fetch(request: Request): Promise<Response> {
+  async fetch(request: Request, _env: unknown, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
     if (request.method === "OPTIONS" && url.pathname.startsWith("/api/")) {
@@ -225,25 +225,36 @@ export default {
         country,
       };
 
-      // Forward straight to emberbytestudios6@gmail.com inbox via FormSubmit AJAX
-      const emailResult = await forwardQueryToEmail(record);
-
-      // Always keep structured JSON backup in Cloudflare Workers Logs (observability enabled)
+      // Log immediately to Cloudflare Workers Logs (permanent searchable backup)
       console.log(
         JSON.stringify({
           event: "customer_query",
           ...record,
           support_email: SUPPORT_EMAIL,
-          email_forwarded: emailResult.forwarded,
-          email_status: emailResult.status,
-          email_detail: emailResult.detail,
+        }),
+      );
+
+      // Forward straight to emberbytestudios6@gmail.com in background via ctx.waitUntil
+      // so the player gets an instant response while FormSubmit completes SMTP delivery.
+      ctx.waitUntil(
+        forwardQueryToEmail(record).then((emailResult) => {
+          console.log(
+            JSON.stringify({
+              event: "customer_query_email_result",
+              ticket_id: ticketId,
+              support_email: SUPPORT_EMAIL,
+              email_forwarded: emailResult.forwarded,
+              email_status: emailResult.status,
+              email_detail: emailResult.detail,
+            }),
+          );
         }),
       );
 
       return jsonResponse({
         ok: true,
         ticket_id: ticketId,
-        email_forwarded: emailResult.forwarded,
+        email_queued: true,
         message: `Thank you! Your query (#${ticketId}) has been sent to EmberByte Studios.`,
       });
     }
